@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sirat ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:linear-gradient(135deg,#141E30,#243B55);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* Card */
+.card{
+text-align:center;
+background:rgba(255,255,255,0.1);
+padding:35px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 40px rgba(255,0,100,0.3);
+max-width:420px;
+z-index:2;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 0 25px rgba(255,0,120,0.6);
+}
+
+h1{
+font-size:32px;
+margin:10px 0;
+}
+
+#text{
+font-size:18px;
+min-height:60px;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:30px;
+margin:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{
+background:#ff2e63;
+color:white;
+}
+
+.yes:hover{
+transform:scale(1.1);
+}
+
+.no{
+background:white;
+}
+
+#final{
+font-size:22px;
+color:#ffb6c1;
+margin-top:10px;
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+color:#ff4d6d;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* Fireworks */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+
+<img src="sirat.jpg">
+
+<h1>Sirat ❤️</h1>
+
+<p id="text"></p>
+
+<button class="yes" onclick="yesClick()">YES 💖</button>
+<button class="no" onmouseover="run()">NO 🙈</button>
+
+<div id="final"></div>
+
+</div>
+
+<script>
+
+/* Typing Love Text */
+let message="Every moment with you feels special ✨ Will you be my Valentine?";
+let i=0;
+
+function type(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,45);
+}}
+type();
+
+/* Running No Button */
+function run(){
+const b=document.querySelector(".no");
+b.style.position="absolute";
+b.style.top=Math.random()*80+"%";
+b.style.left=Math.random()*80+"%";
+}
+
+/* YES CLICK */
+function yesClick(){
+document.getElementById("final").innerHTML=
+"Sirat, you just made my world brighter ❤️🌹";
+
+startFireworks();
+}
+
+/* Floating Hearts Generator */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},350);
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+for(let i=0;i<90;i++){
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*6+2,
+life:120
+});
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.life--;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+ctx.fillStyle="gold";
+ctx.fill();
+
+if(p.life<=0) particles.splice(index,1);
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>
